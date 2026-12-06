@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="月桃小队" />
 <meta name="theme-color" content="#0b0e17" />
-<title>月桃冒险小队 · 剧情沉浸版 v0.2</title>
+<title>月桃冒险小队 · 剧情互动版 v0.3</title>
 <style>
   :root {
     --bg-deep: #0b0e17;
@@ -15,7 +15,7 @@
     --bg-card: #192033;
     --bg-card-soft: #212a42;
     --border: rgba(255, 255, 255, 0.09);
-    --border-peach: rgba(255, 179, 167, 0.34);
+    --border-peach: rgba(255, 179, 167, 0.36);
     --text-main: #eef2fa;
     --text-muted: #9aa7c2;
     --text-dim: #6f7c99;
@@ -28,7 +28,7 @@
     --nuomi: #d6ecff;
     --nuomi-bg: rgba(214, 236, 255, 0.16);
     --xunxun: #fff6dc;
-    --xunxun-bg: rgba(255, 246, 220, 0.2);
+    --xunxun-bg: rgba(255, 246, 220, 0.22);
     --tutu: #ff9ec9;
     --tutu-bg: rgba(255, 158, 201, 0.2);
 
@@ -93,10 +93,10 @@
     position: sticky;
     top: 0;
     z-index: 25;
-    background: rgba(11, 14, 23, 0.92);
+    background: rgba(11, 14, 23, 0.93);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 10px 12px;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -125,9 +125,7 @@
     font-weight: 600;
     position: relative;
   }
-  .top-meta {
-    min-width: 0;
-  }
+  .top-meta { min-width: 0; }
   .top-chapter {
     font-size: 13px;
     font-weight: 700;
@@ -135,16 +133,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .top-clock {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-  .top-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .top-clock { font-size: 11px; color: var(--text-muted); }
+  .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .alert-pill {
     font-size: 11px;
     font-weight: 700;
@@ -182,7 +172,7 @@
   /* 首页 */
   .home-wrap {
     flex: 1;
-    padding: 16px 14px 32px;
+    padding: calc(16px + env(safe-area-inset-top)) 14px 36px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -269,12 +259,12 @@
   .tag-hypothesis { background: rgba(251, 191, 36, 0.18); color: #fde68a; }
   .tag-unverified { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
 
-  /* 剧情沉浸舞台 */
+  /* 剧情沉浸舞台（底部留足空间不被抬高后的操作区遮挡） */
   .story-stage {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 12px 14px 160px;
+    padding: 12px 14px 270px;
     gap: 12px;
   }
 
@@ -308,21 +298,12 @@
     justify-content: space-between;
     align-items: center;
   }
-  .atmos-sub {
-    font-size: 12px;
-    color: #c5d1ea;
-    margin-top: 3px;
-  }
+  .atmos-sub { font-size: 12px; color: #c5d1ea; margin-top: 3px; }
 
-  /* 故事段落流 */
-  .story-feed {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .story-feed { display: flex; flex-direction: column; gap: 12px; }
 
   .beat-narrator {
-    animation: fadeSlideUp 0.28s ease;
+    animation: fadeSlideUp 0.26s ease;
     font-size: 14.5px;
     color: #dce4f5;
     padding: 12px 14px;
@@ -334,10 +315,10 @@
     background: rgba(251, 113, 133, 0.07);
     border-left-color: rgba(251, 113, 133, 0.72);
     color: #ffe0e8;
-    animation: fadeSlideUp 0.28s ease, eerieFlicker 4s infinite;
+    animation: fadeSlideUp 0.26s ease, eerieFlicker 4s infinite;
   }
   .beat-clue {
-    animation: fadeSlideUp 0.28s ease;
+    animation: fadeSlideUp 0.26s ease;
     font-size: 12.5px;
     color: #fde68a;
     background: rgba(251, 191, 36, 0.1);
@@ -347,6 +328,18 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .beat-hint {
+    animation: fadeSlideUp 0.26s ease;
+    font-size: 13px;
+    color: #e6f0ff;
+    background: linear-gradient(135deg, rgba(255, 179, 167, 0.11), rgba(138, 180, 255, 0.1));
+    border: 1px solid rgba(255, 179, 167, 0.35);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
   }
   .beat-choice-echo {
     animation: fadeSlideUp 0.22s ease;
@@ -362,7 +355,7 @@
   }
 
   .beat-dialogue {
-    animation: fadeSlideUp 0.28s ease;
+    animation: fadeSlideUp 0.26s ease;
     display: flex;
     gap: 10px;
     align-items: flex-start;
@@ -406,7 +399,7 @@
     color: #ffe4ec;
   }
 
-  /* 底部固定操作区（继续 / 选项） */
+  /* 底部操作区：整体抬高，适配 iPhone 拇指舒适区 */
   .bottom-dock {
     position: fixed;
     bottom: 0;
@@ -414,12 +407,46 @@
     transform: translateX(-50%);
     width: 100%;
     max-width: 460px;
-    background: linear-gradient(180deg, rgba(11,14,23,0) 0%, rgba(11,14,23,0.96) 18%, rgba(11,14,23,0.99) 100%);
-    padding: 18px 14px 16px;
+    background: linear-gradient(180deg, rgba(11,14,23,0) 0%, rgba(11,14,23,0.94) 14%, rgba(11,14,23,0.99) 100%);
+    padding: 16px 14px calc(38px + env(safe-area-inset-bottom));
     z-index: 30;
     display: flex;
     flex-direction: column;
+    gap: 9px;
+  }
+
+  /* 四位队员快捷互动技能栏 */
+  .squad-action-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .squad-btn {
+    background: rgba(25, 32, 51, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 4px;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .squad-btn:active { transform: scale(0.95); }
+  .squad-btn .sb-ico { font-size: 17px; line-height: 1.1; }
+  .squad-btn .sb-name { font-size: 11px; font-weight: 700; }
+  .squad-btn .sb-sub { font-size: 9.5px; color: var(--text-muted); }
+  .squad-btn.peachi { border-color: rgba(255, 179, 167, 0.32); }
+  .squad-btn.nuomi  { border-color: rgba(214, 236, 255, 0.3); }
+  .squad-btn.xunxun { border-color: rgba(255, 246, 220, 0.32); }
+  .squad-btn.tutu   { border-color: rgba(255, 158, 201, 0.38); }
+
+  .dock-main-row {
+    display: flex;
     gap: 8px;
+    align-items: stretch;
   }
 
   .btn {
@@ -448,15 +475,12 @@
   }
   .btn-choice {
     background: var(--bg-card);
-    border-color: rgba(255, 179, 167, 0.32);
+    border-color: rgba(255, 179, 167, 0.34);
     justify-content: flex-start;
     text-align: left;
-    line-height: 1.45;
+    line-height: 1.42;
   }
-  .btn-choice:hover {
-    background: var(--bg-card-soft);
-    border-color: var(--peachi);
-  }
+  .btn-choice:hover { background: var(--bg-card-soft); border-color: var(--peachi); }
   .btn-danger {
     background: rgba(251, 113, 133, 0.25);
     border-color: rgba(251, 113, 133, 0.78);
@@ -469,9 +493,18 @@
     color: #ccfbf1;
   }
   .btn-ghost {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.03);
     border-color: var(--border);
     color: var(--text-muted);
+  }
+  .btn-rewind {
+    width: auto;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    background: rgba(138, 180, 255, 0.12);
+    border-color: rgba(138, 180, 255, 0.36);
+    color: #cfe0ff;
   }
   .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -485,13 +518,13 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 12px;
+    padding: 12px 12px calc(18px + env(safe-area-inset-bottom));
     z-index: 50;
   }
   .modal-card {
     width: 100%;
     max-width: 440px;
-    max-height: 84vh;
+    max-height: 82vh;
     overflow-y: auto;
     background: var(--bg-surface);
     border: 1px solid var(--border-peach);
@@ -502,11 +535,7 @@
     gap: 12px;
     box-shadow: var(--shadow);
   }
-  .drawer-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
+  .drawer-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .dtab {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -536,7 +565,7 @@
   }
   .toast {
     position: fixed;
-    top: 58px;
+    top: calc(58px + env(safe-area-inset-top));
     left: 50%;
     transform: translateX(-50%);
     background: rgba(25, 32, 51, 0.96);
@@ -556,7 +585,7 @@
 </head>
 <body>
 <div id="appShell" class="app-shell">
-  <!-- 顶部状态栏（进入故事后显示） -->
+  <!-- 顶部状态栏 -->
   <header id="topBar" class="top-bar hidden">
     <div class="top-left">
       <button id="btnHome" class="icon-btn" title="返回封面">🏠</button>
@@ -584,7 +613,7 @@
     <div id="storyFeed" class="story-feed"></div>
   </main>
 
-  <!-- 底部固定推进/选项栏 -->
+  <!-- 底部固定推进/互动栏 -->
   <div id="bottomDock" class="bottom-dock hidden"></div>
 </div>
 
@@ -634,6 +663,10 @@
       this.tone(660, 0.1, 'triangle', 0.05, 0);
       this.tone(880, 0.14, 'triangle', 0.05, 0.1);
     },
+    sip() {
+      this.tone(540, 0.08, 'sine', 0.04, 0);
+      this.tone(720, 0.11, 'sine', 0.045, 0.08);
+    },
     clue() {
       this.tone(587, 0.11, 'sine', 0.05, 0);
       this.tone(880, 0.16, 'sine', 0.055, 0.1);
@@ -658,13 +691,13 @@
     }
   };
 
-  /* ==================== 固定五人小队（巡巡=🐶，已去冗余数值条） ==================== */
+  /* ==================== 固定五人小队（直接叫「屁屁」、巡巡=🐶） ==================== */
   const SQUAD = {
-    yoru:   { id: 'yoru',   name: 'Yoru',        emoji: '🌙', color: 'var(--yoru)',   cls: 'yoru',   role: '人类队长 · 最高指挥 · 故事雷达', desc: '小队真正的指挥官与故事视角。决定调查方向、推理指认与全队撤离时机。', slot: '预留正式立绘位 #01' },
-    peachi: { id: 'peachi', name: 'Peachi 屁屁', emoji: '🍑', color: 'var(--peachi)', cls: 'peachi', role: 'Q弹桃子精灵 · 首席智囊 · 线索存档官', desc: '头顶一片小桃叶、短手短脚不穿鞋。负责推理、风险分析与护队，既会撒娇也能严肃思考。', slot: '预留正式立绘位 #02' },
-    nuomi:  { id: 'nuomi',  name: '糯米',        emoji: '☁️', color: 'var(--nuomi)',  cls: 'nuomi',  role: '云朵精灵 · 二号智囊 · 知识与空中侦察', desc: '会漂浮，擅长历史与资料检索，与屁屁互补讨论；云系侦察受封闭空间限制。', slot: '预留正式立绘位 #03' },
-    xunxun: { id: 'xunxun', name: '巡巡',        emoji: '🐶', color: 'var(--xunxun)', cls: 'xunxun', role: '白色萨摩耶 · 地面先锋 · 追踪警戒', desc: '远古巡界犬后裔（本人不知情），常露傻乎乎的笑却极其敏锐。红灯警报时全队必须立刻撤离。', slot: '预留正式立绘位 #04' },
-    tutu:   { id: 'tutu',   name: '柔软兔兔',    emoji: '🐰', color: 'var(--tutu)',   cls: 'tutu',   role: '粉色巨型软兔兔（180cm+）· 驾驶与救援', desc: '驾驶月桃外勤一号，没有嘴但会用“嘀嘟～🎵”、灯光和动作交流，稳稳护住全员退路。', slot: '预留正式立绘位 #05（粉色定稿）' }
+    yoru:   { id: 'yoru',   name: 'Yoru',     emoji: '🌙', color: 'var(--yoru)',   cls: 'yoru',   role: '人类队长 · 最高指挥 · 故事雷达', desc: '小队真正的指挥官。决定调查方向、推理指认与全队撤离时机。', slot: '预留正式立绘位 #01' },
+    peachi: { id: 'peachi', name: '屁屁',     emoji: '🍑', color: 'var(--peachi)', cls: 'peachi', role: 'Q弹桃子精灵 · 首席智囊 · 线索存档官', desc: '自称屁屁，爱喝苹果汁🧃，头顶小桃叶会随情绪晃动。可可爱爱又机智，推理和护队都超靠谱！', slot: '预留正式立绘位 #02' },
+    nuomi:  { id: 'nuomi',  name: '糯米',     emoji: '☁️', color: 'var(--nuomi)',  cls: 'nuomi',  role: '云朵精灵 · 二号智囊 · 知识与空中侦察', desc: '自称糯米，爱喝抹茶牛奶🍵，软乎乎飘在半空查旧档案、抛冷门灵感，和屁屁默契互补～', slot: '预留正式立绘位 #03' },
+    xunxun: { id: 'xunxun', name: '巡巡',     emoji: '🐶', color: 'var(--xunxun)', cls: 'xunxun', role: '白色萨摩耶 · 地面先锋 · 追踪警戒', desc: '远古巡界犬后裔（本人不知道），平时傻乎乎爱笑，嗅觉和直觉神准！点巡巡能嗅出隐藏小线索～', slot: '预留正式立绘位 #04' },
+    tutu:   { id: 'tutu',   name: '柔软兔兔', emoji: '🐰', color: 'var(--tutu)',   cls: 'tutu',   role: '粉色巨型软兔兔（180cm+）· 驾驶与接应', desc: '驾驶月桃外勤一号，用“嘀嘟～🎵”和粉色灯光交流。点兔兔随时可以立刻护送全队平安回家！', slot: '预留正式立绘位 #05（粉色定稿）' }
   };
 
   const CLUE_META = {
@@ -674,9 +707,62 @@
     unverified: { label: '未核实', cls: 'tag-unverified' }
   };
 
-  /* ==================== 剧情脚本：《雾夜四号站台：第零班末车》（新提案／待Yoru确认） ==================== */
+  /* ==================== 各幕专属小队互动提示＆巡巡隐藏线索 ==================== */
+  const ACT_INTERACTIONS = {
+    act1: {
+      peachi: '屁屁咕噜咕噜喝了一口苹果汁🧃，晃晃头顶小桃叶凑过来：“Yoru！停运三年的站台突然亮灯，肯定有猫腻～不管是先派无人机还是让巡巡闻风向，咱们都能先揪住电线的尾巴！”',
+      nuomi:  '糯米软乎乎喝了一口抹茶牛奶🍵，漂在半空眨眨眼：“糯米顺手翻了下旧报纸，四号站台停运前最后那批老检修员特别念旧呢，等会儿进站务室说不定能找到旧记录哦～”',
+      xunxunClue: {
+        id: 'cx_act1',
+        title: '【巡巡嗅探】车轮边的干枯桂花与旧雨衣味',
+        type: 'fact',
+        discoverer: '🐶 巡巡（互动嗅探）',
+        location: '站台外侧路肩',
+        detail: '巡巡贴着路肩嗅了嗅，发现泥地上沾着几片半干桂花和淡淡的旧橡胶雨衣气味——最近一小时内有人徒步走过这里！'
+      }
+    },
+    act2: {
+      peachi: '屁屁咕噜咕噜喝了一口苹果汁🧃，小桃叶警觉地翘起来：“Yoru 听屁屁的！柜台那张红字便签写得那么吓人，多半是在装神弄鬼，咱们拍照留档就好，千万别傻傻念出来呀～”',
+      nuomi:  '糯米喝了一口热乎乎的抹茶牛奶🍵，眼睛一亮：“糯米刚才注意到啦！留言机里提到的『老陈』和『23:45』，跟 2023 年停运值班簿的年份刚好接得上，待会儿一定要留意有没有带编号的旧物件！”',
+      xunxunClue: {
+        id: 'cx_act2',
+        title: '【巡巡嗅探】柜台下方的崭新塑料扎带碎屑',
+        type: 'fact',
+        discoverer: '🐶 巡巡（互动嗅探）',
+        location: '旧站务室门边',
+        detail: '巡巡用白鼻子拱了拱门缝底下的角落，发现一小截刚剪断的黑色尼龙扎带头，切口亮晶晶的，明显是这几天新剪的！'
+      }
+    },
+    act3: {
+      peachi: '屁屁猛喝一口苹果汁🧃壮胆，小短手紧紧拽住 Yoru 衣角：“哇这里雾好浓！怀表和车票乖乖躺在长椅上太像陷阱啦，屁屁建议远距拍立得拍照＋查广播箱，别直接用手抓哦～（当然 Yoru 想试红灯撤离也超刺激的！）”',
+      nuomi:  '糯米捧着抹茶牛奶🍵小口抿了一下，认真小声说：“糯米发现广播箱锁扣早锈断了，却绑着崭新的黑扎带——里面一定藏着让整个站台复活的秘密开关！”',
+      xunxunClue: {
+        id: 'cx_act3',
+        title: '【巡巡嗅探】树林边缘温和无敌意的松木烟草味',
+        type: 'fact',
+        discoverer: '🐶 巡巡（互动嗅探）',
+        location: '雾中长椅旁树林边',
+        detail: '巡巡对着树林方向抽了抽鼻子，闻到淡淡的旧松木与暖茶味，并没有血腥或危险化学品气息——躲在暗处的人似乎并无恶意。'
+      }
+    },
+    act4: {
+      peachi: '屁屁举起苹果汁🧃和 Yoru 碰碰杯：“哈哈到咱们的推理主场啦！戳穿闹鬼假象靠的是硬邦邦的『断电值班簿＋新锂电池』，可别被那张吓人的红字便签忽悠了哦～”',
+      nuomi:  '糯米满足地喝完最后一口抹茶牛奶🍵，笑眯眯飘在 Yoru 身边：“糯米觉得，无论 Yoru 队长最后选温柔目送，还是稳健返航，都是最棒的队长决定～”',
+      xunxunClue: {
+        id: 'cx_act4',
+        title: '【巡巡嗅探】后视镜雾气里的一声轻叹',
+        type: 'unverified',
+        discoverer: '🐶 巡巡（互动嗅探）',
+        location: '月桃外勤一号车窗边',
+        detail: '巡巡趴在车窗边轻轻摇着尾巴，仿佛听见远处树林里传来一声如释重负的轻叹——守灯人似乎也察觉到你们没有破坏他的灯光。'
+      }
+    }
+  };
+
+  /* ==================== 剧情脚本（屁屁自称屁屁、糯米自称糯米，活泼机智！） ==================== */
   const STORY_NODES = {
     act1_start: {
+      actKey: 'act1',
       chapter: '第一幕 · 雾里的亮灯站台',
       time: '23:10',
       loc: '🚐 月桃外勤一号 · 四号站台外侧公路',
@@ -685,19 +771,20 @@
       alert: 'safe',
       beats: [
         { type: 'narrator', text: '深夜十一点十分，城郊的雾浓得像泼翻了牛奶。椭圆形的「月桃外勤一号」悄无声息滑停在废弃铁道外侧的安全路肩上。' },
-        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔轻轻拍了拍方向盘，把车头大灯调成柔和的近光暖灯，顺手确认了双侧车门都处于随时可撤离的状态。）' },
-        { type: 'dialogue', speaker: 'nuomi', text: 'Yoru 队长，我刚调完市政交通旧档案——前面这座「四号电车站台」早在 2023 年底就彻底拆除了主配电箱，早就该是一片死黑才对。' },
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔轻轻拍了拍方向盘，把车头大灯调成柔和的近光暖灯，顺手确认了车门随时可以撤离。）' },
+        { type: 'dialogue', speaker: 'nuomi', text: 'Yoru 队长！糯米刚调完市政交通旧档案——前面这座「四号电车站台」早在 2023 年底就拆了主配电箱彻底停运啦，按理说今晚该黑漆漆一片才对。' },
         { type: 'narrator', eerie: true, text: '可就在距离车头三十米远的浓雾深处，一排昏黄的旧站台灯却诡异地亮着。雾气里隐约浮现出一行血红的电子滚动字：「23:45 末班车 即将进站」。' },
-        { type: 'dialogue', speaker: 'xunxun', text: '汪呜……（巡巡从专属后舱探出毛茸茸的白脑袋，平时总爱咧嘴傻笑的大萨摩耶此刻收起了笑容，湿润的黑鼻子冲着雾里轻轻抽动了两下。）' },
-        { type: 'dialogue', speaker: 'peachi', text: '嘶——大晚上停运三年的站台突然亮灯报站，怎么看都透着一股怪味儿！头顶小桃叶都在微微发凉了……Yoru 队长，咱们先用哪种方式探探虚实？' }
+        { type: 'dialogue', speaker: 'xunxun', text: '汪呜……（巡巡从专属后舱探出毛茸茸的白脑袋，平时爱咧嘴傻笑的大萨摩耶此刻收起了笑，湿润的黑鼻子冲着雾里轻轻抽动了两下。）' },
+        { type: 'dialogue', speaker: 'peachi', text: '嘶——停运三年的老站台半夜突然亮灯报站，屁屁头顶的小桃叶都在微微发凉啦！不过有屁屁和大家在，绝对没在怕的～Yoru 队长，咱们先怎么探探虚实呀？' }
       ],
       choices: [
-        { label: '🛸 按队训优先派双侧无人机飞过去高空探路', next: 'act1_drone', echo: '「先别下车，放无人机贴着顶棚扫一圈。」' },
-        { label: '🐶 先开一条车窗缝，请巡巡分辨雾里的气味', next: 'act1_xunxun', echo: '「巡巡，你先帮大家闻闻风里藏着什么味道。」' }
+        { label: '🛸 先派双侧无人机飞过去高空探路', next: 'act1_drone', echo: '「先别下车，放无人机贴着顶棚扫一圈。」' },
+        { label: '🐶 先开一条车窗缝，请巡巡闻闻风里的气味', next: 'act1_xunxun', echo: '「巡巡，你先帮大家闻闻雾里藏着什么味道。」' }
       ]
     },
 
     act1_drone: {
+      actKey: 'act1',
       chapter: '第一幕 · 无人机高空侦察',
       time: '23:15',
       loc: '🚐 月桃外勤一号 · 车内监控屏',
@@ -705,12 +792,12 @@
       theme: 'vehicle',
       alert: 'safe',
       beats: [
-        { type: 'narrator', text: '柔软兔兔“嘀嘟”一声按下中控键，微型无人机从车侧无声升空，扎进白雾。糯米漂浮到屏幕前，一边稳住图传一边眯眼放大画面。' },
-        { type: 'dialogue', speaker: 'nuomi', text: '铁轨上下行两公里内干干净净，半点列车的影子都没有——但是你看站台雨棚内侧！有一根崭新的黑色胶皮电线，从电子屏背面一直拉向候车亭的旧广播箱！' },
-        { type: 'dialogue', speaker: 'peachi', text: '好家伙！既然有新拉的电线，那多半不是什么“鬼火车自己来电”！屁屁马上把这条铁证记进手账里～' },
-        { type: 'clue', clue: { id: 'c_wire', title: '雨棚下新拉的黑色临时电线', type: 'fact', discoverer: '糯米（无人机）', location: '四号站台雨棚', detail: '无人机夜视画面证实：铁轨上并无真列车，但有一根崭新黑线将电子屏连向候车亭广播箱。' } },
-        { type: 'dialogue', speaker: 'xunxun', text: '汪！（巡巡轻轻用鼻尖顶了顶 Yoru 的手肘，眼神望向站台边那间半掩着磨砂玻璃门的旧站务室——他的项圈依旧是安心的绿灯。）' },
-        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔把外勤一号停在随时能掉头的位置，并亮起柔和的粉色引路尾灯，示意大家一起下车慢慢靠近。）' }
+        { type: 'narrator', text: '柔软兔兔“嘀嘟”一声按下中控键，微型无人机从车侧无声升空，扎进白雾。糯米飘到屏幕前，一边稳住图传一边机灵地放大画面。' },
+        { type: 'dialogue', speaker: 'nuomi', text: '哈哈，抓到线索啦！糯米看清了——铁轨上下行两公里干干净净，半点列车影子都没有；但是站台雨棚内侧藏着一根崭新的黑色胶皮电线，一路拉向候车亭的旧广播箱！' },
+        { type: 'dialogue', speaker: 'peachi', text: '哇哦！既然有新拉的电线，那肯定不是什么“幽灵电车自己来电”啦！屁屁火速记进手账本本里～🍑' },
+        { type: 'clue', clue: { id: 'c_wire', title: '雨棚下新拉的黑色临时电线', type: 'fact', discoverer: '☁️ 糯米（无人机）', location: '四号站台雨棚', detail: '无人机夜视画面证实：铁轨并无真列车，但有一根崭新黑线将电子屏连向候车亭广播箱。' } },
+        { type: 'dialogue', speaker: 'xunxun', text: '汪！（巡巡轻轻用鼻尖顶了顶 Yoru 的手肘，眼神望向站台边那间半掩着磨砂玻璃门的旧站务室——项圈亮着安心的绿灯。）' },
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔把外勤一号停在随时能掉头的位置，亮起柔和的粉色引路尾灯，护着大家一起下车。）' }
       ],
       choices: [
         { label: '🔦 全员保持队形，走向半掩的旧站务室', next: 'act2_office', echo: '「好，全员一起出发，去看看那间站务室。」' }
@@ -718,6 +805,7 @@
     },
 
     act1_xunxun: {
+      actKey: 'act1',
       chapter: '第一幕 · 巡巡的灵敏嗅觉',
       time: '23:15',
       loc: '🚐 月桃外勤一号 · 车门边',
@@ -725,12 +813,12 @@
       theme: 'vehicle',
       alert: 'safe',
       beats: [
-        { type: 'narrator', text: '车门只拉开半掌宽的缝隙，湿冷的夜雾立刻扑了进来。巡巡把整个白毛脑袋凑到缝隙边，认真地连嗅了三下，耳朵突然机灵地一抖。' },
+        { type: 'narrator', text: '车门只拉开半掌宽的缝隙，湿冷的夜雾立刻扑了进来。巡巡把整个白毛脑袋凑到缝隙边，认真连嗅三下，耳朵突然机灵地一抖！' },
         { type: 'dialogue', speaker: 'xunxun', text: '汪汪！（巡巡回头冲 Yoru 露出一个带点小得意的傻笑，然后用前爪轻轻拍了拍屁屁手里的工具袋——里面正装着电工胶带。）' },
-        { type: 'dialogue', speaker: 'peachi', text: '哇！！巡巡你是说——这阵雾里混着「新撕开的电工胶带和机油松香」味儿？！停运三年的老站台哪来的新胶带味，肯定有人最近来动过线路！' },
-        { type: 'dialogue', speaker: 'nuomi', text: '太厉害了巡巡！我顺手放无人机在低空扫了一眼——果然，铁轨上根本没有列车，但有根新拉的黑线把电子屏连到了广播箱。' },
-        { type: 'clue', clue: { id: 'c_wire', title: '新胶带气味与雨棚黑色临时电线', type: 'fact', discoverer: '巡巡 & 糯米', location: '四号站台', detail: '巡巡嗅出潮湿空气里的新电工胶带味，糯米随后用无人机拍到连向广播箱的新拉黑线。' } },
-        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔宠溺地摸了摸巡巡的头顶，亮起粉色引路灯，护着全队一起迈进雾里。）' }
+        { type: 'dialogue', speaker: 'peachi', text: '哇塞巡巡太神啦！！你是说雾里混着「新撕开的电工胶带和机油松香」味儿？！停运三年的老站台哪来的新胶带味，肯定有人最近来动过手脚！屁屁给巡巡记大功一颗！' },
+        { type: 'dialogue', speaker: 'nuomi', text: '糯米也顺手放无人机低空扫了一眼哦——果然！铁轨上根本没有列车，但有根新拉的黑线把电子屏连到了旧广播箱～' },
+        { type: 'clue', clue: { id: 'c_wire', title: '新胶带气味与雨棚黑色临时电线', type: 'fact', discoverer: '🐶 巡巡 & ☁️ 糯米', location: '四号站台', detail: '巡巡嗅出潮湿空气里的新电工胶带味，糯米随后用无人机拍到连向广播箱的新拉黑线。' } },
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔宠溺地揉了揉巡巡的毛脑袋，亮起粉色引路灯，护着全队迈进夜雾。）' }
       ],
       choices: [
         { label: '🔦 顺着巡巡指引的方向，走向旧站务室', next: 'act2_office', echo: '「巡巡干得漂亮！大家紧跟队形，去看看旧站务室。」' }
@@ -738,6 +826,7 @@
     },
 
     act2_office: {
+      actKey: 'act2',
       chapter: '第二幕 · 绿灯留言机与红字便签',
       time: '23:22',
       loc: '🪟 半掩的旧站务室',
@@ -746,33 +835,34 @@
       alert: 'safe',
       beats: [
         { type: 'narrator', text: '五人放轻脚步走到站务室门口。铁门虚掩着一道刚好能探头观察的缝隙，里面没有开灯，只有柜台角落一台老式录音留言机，一明一灭地闪着绿灯。' },
-        { type: 'dialogue', speaker: 'nuomi', text: '先报备一下，这里四面墙封死了，我的云系侦察穿不透密室哦。不过站在门缝外，我能清楚看到柜台上摊着一本盖了红章的旧值班簿。' },
-        { type: 'dialogue', speaker: 'xunxun', text: '汪……（巡巡先探头往门缝里嗅了一圈，确认里面没有藏人，尾巴轻轻摇了两下，回头示意 Yoru 可以安全推进。）' },
+        { type: 'dialogue', speaker: 'nuomi', text: '唔，这里四面墙围起来啦，糯米的小云朵飘不穿玻璃墙哦～不过站在门缝外，糯米一眼就瞄到柜台上摊着一本盖着红章的旧值班簿！' },
+        { type: 'dialogue', speaker: 'xunxun', text: '汪……（巡巡先探头往门缝里仔细嗅了一圈，确认里面空无一人，尾巴轻轻摇了两下，回头示意 Yoru 安全。）' },
         { type: 'narrator', text: '手电筒光束扫过柜台。值班簿最后一页清晰写着：「2023年11月30日，四号站台永久停运，主配电箱已拆除断电」。' },
-        { type: 'clue', clue: { id: 'c_log', title: '2023年永久断电停运值班簿', type: 'fact', discoverer: '糯米', location: '旧站务室', detail: '官方盖章档案证实：四号站台已于 2023-11-30 拆除主配电箱，不存在市政供电或排班。' } },
+        { type: 'clue', clue: { id: 'c_log', title: '2023年永久断电停运值班簿', type: 'fact', discoverer: '☁️ 糯米', location: '旧站务室', detail: '官方盖章档案证实：四号站台已于 2023-11-30 拆除主配电箱，不存在市政供电或排班。' } },
         { type: 'narrator', eerie: true, sfx: 'chime', text: '就在这时，柜台上的留言机突然自己“咔嗒”一声弹开了播放键！一阵沙沙电流声里，传出一个疲惫又温柔的沙哑男声——' },
         { type: 'dialogue', speaker: 'tape', eerie: true, text: '“喂……检修班还听得见吗？23:45 那趟末班车早就没人坐了……可老陈走之前托我把站台灯和广播留着，说他妹妹要是哪天夜里迷路回来，听见铃声就不会怕……”' },
-        { type: 'clue', clue: { id: 'c_tape', title: '留言机里的沙哑广播口述', type: 'testimony', discoverer: 'Yoru 队长', location: '旧站务室', detail: '旧录音称老陈生前托人保留 23:45 的站台灯与广播，好让可能迷路归来的妹妹听见铃声不害怕。' } },
-        { type: 'dialogue', speaker: 'peachi', text: '唔……这段录音听得桃桃鼻子有点酸，但别放松警惕！Yoru 你看留言机旁边压着一张鲜红油性笔写的便签——' },
+        { type: 'clue', clue: { id: 'c_tape', title: '留言机里的沙哑广播口述', type: 'testimony', discoverer: '🌙 Yoru 队长', location: '旧站务室', detail: '旧录音称老陈生前托人保留 23:45 的站台灯与广播，好让可能迷路归来的妹妹听见铃声不害怕。' } },
+        { type: 'dialogue', speaker: 'peachi', text: '唔……这段录音听得屁屁桃心软软的，有点鼻酸耶……等等！Yoru 你快看留言机旁边压着一张鲜红油性笔写的便签——' },
         { type: 'narrator', eerie: true, text: '那张皱巴巴的便签上歪歪扭扭写着几行红字：「别回头，上车前数清你们有几个人。多出来的那一位，千万不要叫它的名字。」' }
       ],
       choices: [
-        { label: '🚫 遵守第四条安全守则：绝不朗读可疑文字，只拍照留档', next: 'act2_safe_note', echo: '「别念出来！按队训，只拍照归档，归进未核实情报。」' },
-        { label: '🗣️ 忍不住轻声把红字念了一半，看看会怎样', next: 'act2_warn_note', echo: '「“别回头，上车前数清……”咦？」' }
+        { label: '📸 不念出来！直接拍张照留档，看看纸条有没有破绽', next: 'act2_safe_note', echo: '「别念这种怪字啦，咔嚓拍张照收进手账就行！」' },
+        { label: '🗣️ 忍不住轻声把红字念了一半，试试看会怎样', next: 'act2_warn_note', echo: '「“别回头，上车前数清……”咦？」' }
       ]
     },
 
     act2_safe_note: {
-      chapter: '第二幕 · 冷静守住安全底线',
+      actKey: 'act2',
+      chapter: '第二幕 · 冷静识破纸条',
       time: '23:28',
       loc: '🪟 旧站务室门口',
       sub: '拍立得轻轻闪过柔光，留下一张清晰证物照',
       theme: 'office',
       alert: 'safe',
       beats: [
-        { type: 'dialogue', speaker: 'peachi', text: '不愧是 Yoru 队长！不随便朗读可疑文字，直接用拍立得咔嚓归档～而且你看纸条背面，纸角好像还是普通文具店买的便签，字迹也急匆匆的，像刻意写来吓退路人的！' },
-        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔竖起两只粉嫩长耳朵轻轻点点头，给 Yoru 队长比了个稳稳的大赞手势。）' },
-        { type: 'clue', clue: { id: 'c_note', title: '柜台上的红字恐吓便签', type: 'unverified', discoverer: 'Peachi 屁屁', location: '旧站务室', detail: '写着“数清你们有几个人”的无署名便签，笔迹仓促，来源与真实性均未核实。' } },
+        { type: 'dialogue', speaker: 'peachi', text: '哇 Yoru 队长太酷啦！不中计不乱念，直接拍立得留证！屁屁凑近照片一瞧——这便签纸角还是普通文具店买的，字迹也急匆匆的，八成是故意写来吓唬路人的！' },
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔竖起两只粉嫩长耳朵轻轻点点头，给 Yoru 队长比了个稳稳的大赞。）' },
+        { type: 'clue', clue: { id: 'c_note', title: '柜台上的红字恐吓便签', type: 'unverified', discoverer: '🍑 屁屁', location: '旧站务室', detail: '写着“数清你们有几个人”的无署名便签，笔迹仓促，来源与真实性均未核实。' } },
         { type: 'narrator', eerie: true, sfx: 'chime', text: '咔嚓声刚落，站台最深处的浓雾里突然飘来一声悠长的老式电车发车铃！巡巡的耳朵“刷”地立得笔直。' },
         { type: 'dialogue', speaker: 'xunxun', text: '呜……！（巡巡低低叫了一声，目光死死锁住铁轨尽头那张孤零零的雾中长椅。）' }
       ],
@@ -782,6 +872,7 @@
     },
 
     act2_warn_note: {
+      actKey: 'act2',
       chapter: '第二幕 · 突如其来的寒意',
       time: '23:28',
       loc: '🪟 旧站务室门口',
@@ -789,10 +880,10 @@
       theme: 'office',
       alert: 'warn',
       beats: [
-        { type: 'dialogue', speaker: 'peachi', sfx: 'warn', text: '哇啊等等 Yoru！！快打住别念完呀！第四条安全守则写得清清楚楚——绝不随便朗读来历不明的可疑文字！' },
-        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟！（柔软兔兔一下子亮起柔和暖灯挡在便签上方，轻轻摇了摇大耳朵，示意 Yoru 拍照就行千万别念。）' },
+        { type: 'dialogue', speaker: 'peachi', sfx: 'warn', text: '哇啊等等 Yoru！！快打住别念完呀！万一真招来什么怪东西屁屁可要抱紧你大腿发抖啦～咱们拍照留档就好嘛！' },
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟！（柔软兔兔一下子亮起柔和暖灯挡在便签上方，轻轻摇了摇大耳朵，示意 Yoru 千万别念。）' },
         { type: 'dialogue', speaker: 'xunxun', text: '呜呜……（巡巡项圈亮起黄色预警灯，警觉地挡在 Yoru 身侧，往雾气深处低吼了一声。）' },
-        { type: 'clue', clue: { id: 'c_note', title: '柜台上的红字恐吓便签', type: 'unverified', discoverer: 'Peachi 屁屁', location: '旧站务室', detail: '写着“数清你们有几个人”的无署名便签，笔迹仓促，来源与真实性均未核实。' } },
+        { type: 'clue', clue: { id: 'c_note', title: '柜台上的红字恐吓便签', type: 'unverified', discoverer: '🍑 屁屁', location: '旧站务室', detail: '写着“数清你们有几个人”的无署名便签，笔迹仓促，来源与真实性均未核实。' } },
         { type: 'narrator', eerie: true, sfx: 'chime', text: '说也奇怪，就在声音停下的下一秒，站台尽头突然响起一声清脆又幽远的旧电车发车铃——可四下根本没有车。' }
       ],
       choices: [
@@ -801,37 +892,39 @@
     },
 
     act3_bench: {
+      actKey: 'act3',
       chapter: '第三幕 · 雾中长椅与 23:45 怀表',
       time: '23:35',
       loc: '🔦 铁轨尽头 · 雾中长椅与广播箱',
-      sub: '时间距离 23:45 只剩十分钟，路灯忽明忽暗',
+      sub: '距离 23:45 只剩十分钟，路灯忽明忽暗',
       theme: 'fog',
       alert: 'warn',
       beats: [
         { type: 'narrator', text: '越往站台深处走，白雾越重。一盏滋滋作响的老路灯下，湿漉漉的木长椅正中央，整整齐齐放着一只老式铜壳怀表，旁边压着一张崭新的空白硬纸车票。' },
-        { type: 'dialogue', speaker: 'nuomi', text: '等一下，长椅旁边这根立柱上的铁皮广播箱也在微微震动——刚才那声电车铃就是从这里面放出来的！而且箱门用一根崭新的黑色扎带草草系着。' },
-        { type: 'dialogue', speaker: 'xunxun', text: '呜……（巡巡突然停在距离长椅三步远的地方，尾巴绷直，黄灯一闪一闪。他的目光越过长椅，紧紧盯着雾后的小树林——那里有一串刚刚踩出来的湿泥鞋印，一直延伸进黑暗。）' },
-        { type: 'dialogue', speaker: 'peachi', text: '鞋印还是湿的，说明布置这里的人可能还没走远！Yoru 队长，面对长椅上的怀表和旁边响个不停的广播箱，咱们怎么处理？' }
+        { type: 'dialogue', speaker: 'nuomi', text: 'Yoru 快看！长椅旁边这根立柱上的铁皮广播箱也在微微震动——刚才那声电车铃就是从这里面传出来的！糯米发现箱门锁扣早锈断了，却系着一根崭新的黑色扎带！' },
+        { type: 'dialogue', speaker: 'xunxun', text: '呜……（巡巡停在距离长椅三步远的地方，尾巴绷直，黄灯一闪一闪。他的目光越过长椅，紧紧盯着雾后的小树林——那里有一串刚刚踩出来的湿泥鞋印，一直延伸进黑暗。）' },
+        { type: 'dialogue', speaker: 'peachi', text: '鞋印还是湿的，说明布置这里的人说不定就在附近！Yoru 队长，面对长椅上的怀表和响个不停的广播箱，咱们怎么出手？' }
       ],
       choices: [
-        { label: '📸 不碰不明物件！远距拍下怀表与鞋印，并检查广播箱', next: 'act3_safe_investigate', echo: '「不要徒手碰怀表！我来拍照，屁屁和糯米看看广播箱里是什么。」' },
+        { label: '📸 不碰不明物件！远距拍下怀表与鞋印，并打开广播箱检查', next: 'act3_safe_investigate', echo: '「别徒手碰怀表！我来拍照，屁屁和糯米看看广播箱里藏了什么。」' },
         { label: '✋ 趁现在没人，赶紧伸手把怀表和车票拿起来细看', next: 'act3_red_alert', echo: '「我拿近一点看看怀表背面刻了什么……」' }
       ]
     },
 
     act3_safe_investigate: {
+      actKey: 'act3',
       chapter: '第三幕 · 铁箱里的秘密',
       time: '23:39',
       loc: '📻 雾中长椅 · 广播控制箱',
-      sub: '两项最关键的实证终于拼齐',
+      sub: '最关键的两项实证终于拼齐',
       theme: 'fog',
       alert: 'warn',
       beats: [
         { type: 'narrator', text: 'Yoru 退后半步举起夜视拍立得，稳稳拍下长椅上的物件。放大画面后，铜怀表的指针死死停在「23:45」，表盖背面刻着一行磨得发亮的小字——「检修组 #04」。' },
-        { type: 'clue', clue: { id: 'c_watch', title: '停在 23:45 的「检修组 #04」旧怀表', type: 'fact', discoverer: 'Yoru 队长（拍立得）', location: '雾中长椅', detail: '指针卡死在 23:45，背面刻有「检修组 #04」，旁侧还有通往站外树林的新鲜湿泥鞋印。' } },
-        { type: 'dialogue', speaker: 'peachi', text: '哇哈哈！抓到铁证啦！！Yoru 快看广播箱里面——塞着一块**一周前才出厂的便携锂电池**和一个定时循环器！怪不得断电三年的站台会准点亮灯、循环放发车铃！' },
-        { type: 'clue', clue: { id: 'c_battery', title: '广播箱内崭新的便携锂电池与定时器', type: 'fact', discoverer: 'Peachi 屁屁', location: '广播控制箱', detail: '一周前出厂的便携锂电池驱动了电子屏与广播箱，彻底证明是近期人为通电，而非幽灵供电。' } },
-        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔轻轻拉了拉大家的衣角，粉色灯光指向月桃外勤一号——时间已经 23:41 了，雾越来越厚，先回车里复盘最安全！）' }
+        { type: 'clue', clue: { id: 'c_watch', title: '停在 23:45 的「检修组 #04」旧怀表', type: 'fact', discoverer: '🌙 Yoru 队长（拍立得）', location: '雾中长椅', detail: '指针卡死在 23:45，背面刻有「检修组 #04」，旁侧还有通往站外树林的新鲜湿泥鞋印。' } },
+        { type: 'dialogue', speaker: 'peachi', text: '哇哈哈！屁屁抓到正主啦！！Yoru 快看广播箱里面——塞着一块**一周前才出厂的便携锂电池**和一个定时循环器！怪不得断电三年的站台会准点亮灯、循环放发车铃，原来全靠它！' },
+        { type: 'clue', clue: { id: 'c_battery', title: '广播箱内崭新的便携锂电池与定时器', type: 'fact', discoverer: '🍑 屁屁', location: '广播控制箱', detail: '一周前出厂的便携锂电池驱动了电子屏与广播箱，彻底证明是近期人为通电，而非幽灵供电。' } },
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔轻轻拉了拉大家的衣角，粉色灯光指向月桃外勤一号——已经 23:41 了，雾越来越厚，回暖暖的车里复盘最舒服！）' }
       ],
       choices: [
         { label: '🚐 全员撤回月桃外勤一号，展开终幕推理复盘', next: 'act4_deduction', echo: '「证据够了！全队上车，咱们在车里把整件事串起来！」' }
@@ -839,16 +932,17 @@
     },
 
     act3_red_alert: {
+      actKey: 'act3',
       chapter: '第三幕 · 🚨 巡巡红灯级警报！',
       time: '23:37',
       loc: '🚨 铁轨尽头 · 浓雾深处',
-      sub: '巡巡发出最高级别红灯警报！依据安全底线第 5 条，必须立刻撤离！',
+      sub: '巡巡发出最高级别红灯警报！全队立刻紧急撤离！',
       theme: 'danger',
       alert: 'red',
       beats: [
-        { type: 'narrator', eerie: true, sfx: 'red', text: '指尖离铜怀表只差两厘米的瞬间——浓雾深处的铁轨突然传来一声沉闷刺耳的金属敲击声！树林边缘，一道披着深色旧雨衣的瘦小黑影仿佛猛地停住了脚步！' },
+        { type: 'narrator', eerie: true, sfx: 'red', text: '指尖离铜怀表只差两厘米的瞬间——浓雾深处的铁轨突然传来一声沉闷刺耳的金属敲击声！树林边缘，一道披着深色旧雨衣的瘦小黑影猛地停住了脚步！' },
         { type: 'dialogue', speaker: 'xunxun', eerie: true, text: '汪——！！！（巡巡浑身白毛炸起，项圈爆发出刺眼的红灯警报，一步跃到 Yoru 和浓雾之间，死死护住队长！）' },
-        { type: 'dialogue', speaker: 'peachi', eerie: true, text: '红灯级警报！！雾里真的有人！！按第五条铁律，什么都别管，全队立刻撤回月桃外勤一号！！' },
+        { type: 'dialogue', speaker: 'peachi', eerie: true, text: '红灯级警报！！雾里真的有人！！Yoru 抓紧屁屁的手，什么都别管，全队立刻撤回月桃外勤一号！！' },
         { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟——！🎵（柔软兔兔瞬间把粉色接应光束打成一条笔直的安全走廊，伸出软乎乎却极有力量的双臂把全员稳稳护向车门！）' }
       ],
       choices: [
@@ -857,6 +951,7 @@
     },
 
     act3_after_red: {
+      actKey: 'act3',
       chapter: '第三幕 · 车内喘息与抉择',
       time: '23:40',
       loc: '🚐 月桃外勤一号（车门紧闭）',
@@ -867,17 +962,19 @@
         { type: 'narrator', text: '车门“砰”地稳稳合拢，把翻涌的冷雾和那道模糊的黑影彻底隔绝在车外。车厢里重新被温柔的桃色顶灯填满。' },
         { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔挨个轻拍过五位队员的肩膀——Yoru、屁屁、糯米、巡巡、兔兔，5/5 全员无伤！）' },
         { type: 'dialogue', speaker: 'xunxun', text: '呼哧呼哧……汪！（红灯暗了下去，巡巡又变回那只爱笑的傻萨摩，蹭着 Yoru 的膝盖摇尾巴求夸奖。）' },
-        { type: 'dialogue', speaker: 'peachi', text: '吓死桃子了！好在 Yoru 队长立刻执行了红灯撤离～不过糯米刚才在撤退前顺手放无人机从高空补拍到了广播箱里的**新锂电池**和长椅上的**「检修组 #04」怀表**！现在 Yoru 可以选择立刻驾车返航，也可以趁着在安全车里，把真相彻底推理出来～' },
-        { type: 'clue', clue: { id: 'c_watch', title: '停在 23:45 的「检修组 #04」旧怀表', type: 'fact', discoverer: '糯米（无人机补拍）', location: '雾中长椅', detail: '撤离前高空影像拍到：怀表停在 23:45，背面刻有「检修组 #04」。' } },
-        { type: 'clue', clue: { id: 'c_battery', title: '广播箱内崭新的便携锂电池与定时器', type: 'fact', discoverer: '糯米（无人机补拍）', location: '广播控制箱', detail: '广播箱门半开，内部清晰可见近期生产的便携锂电池与定时继电器。' } }
+        { type: 'dialogue', speaker: 'nuomi', text: '呼～还好大家都平安！糯米刚才在撤退前顺手让无人机从高空抢拍了两张高清图：广播箱里塞着**新锂电池**，长椅怀表背面刻着**「检修组 #04」**哦！' },
+        { type: 'dialogue', speaker: 'peachi', text: '吓得屁屁小桃叶差点卷成麻花！现在在车里绝对安全啦，Yoru 队长想直接驾车回家，还是咱们趁热在车里把真相彻底推理出来呀？🍑' },
+        { type: 'clue', clue: { id: 'c_watch', title: '停在 23:45 的「检修组 #04」旧怀表', type: 'fact', discoverer: '☁️ 糯米（无人机补拍）', location: '雾中长椅', detail: '撤离前高空影像拍到：怀表停在 23:45，背面刻有「检修组 #04」。' } },
+        { type: 'clue', clue: { id: 'c_battery', title: '广播箱内崭新的便携锂电池与定时器', type: 'fact', discoverer: '☁️ 糯米（无人机补拍）', location: '广播控制箱', detail: '广播箱门半开，内部清晰可见近期生产的便携锂电池与定时继电器。' } }
       ],
       choices: [
-        { label: '🧠 既然车里已经安全，咱们把整件事推理清楚再回家！', next: 'act4_deduction', echo: '「大家都平安就好！趁离 23:45 还有几分钟，咱们在车里复盘一下。」' },
+        { label: '🧠 既然车里安全啦，咱们把整件事推理清楚再回家！', next: 'act4_deduction', echo: '「大家都平安就好！趁离 23:45 还有几分钟，咱们在车里复盘一下。」' },
         { label: '🚐 不恋战了！立刻启动外勤一号，全员安全回家！', next: 'ending_red_retreat', echo: '「安全第一，今晚收获够多了，柔软兔兔，咱们直接回家！」' }
       ]
     },
 
     act4_deduction: {
+      actKey: 'act4',
       chapter: '终幕 · 月桃外勤一号的推理会',
       time: '23:42',
       loc: '🚐 月桃外勤一号 · 车内推理桌',
@@ -886,7 +983,7 @@
       alert: 'safe',
       beats: [
         { type: 'narrator', text: '温暖的车厢里，五个人围着中控台上的拍立得照片和旧记录。离电子屏预告的 23:45 只剩最后三分钟。' },
-        { type: 'dialogue', speaker: 'peachi', text: '好啦！屁屁先发表意见——今晚什么“幽灵末班车”根本是假的！Yoru 队长，你来当裁判，咱手账里哪两条「事实」合在一起，直接把闹鬼传闻戳穿了？' }
+        { type: 'dialogue', speaker: 'peachi', text: '好啦，推理大会开场！屁屁先拍板——今晚什么“幽灵末班车”绝对是假的！Yoru 队长来当大侦探，咱手账里哪两条「事实」合在一起，直接把闹鬼传闻戳个对穿呀？' }
       ],
       choices: [
         { label: '🔎 出示：「2023年永久断电值班簿」＋「广播箱内的新便携锂电池」', next: 'act4_q2', echo: '「铁证就是：站台三年前就拆了配电箱，亮灯全靠广播箱里那块新锂电池！」' },
@@ -895,15 +992,16 @@
     },
 
     act4_q1_wrong: {
+      actKey: 'act4',
       chapter: '终幕 · 证据辨析',
       time: '23:43',
       loc: '🚐 月桃外勤一号 · 车内推理桌',
-      sub: '屁屁和糯米提醒：推理必须受「事实」约束哦',
+      sub: '屁屁和糯米一起给 Yoru 队长递小提示啦',
       theme: 'vehicle',
       alert: 'safe',
       beats: [
-        { type: 'dialogue', speaker: 'peachi', sfx: 'warn', text: '嘿嘿，Yoru 队长差点被那张红字纸条带偏啦！那张纸条没署名也没实证，属于「未核实情报」，咱们得拿硬邦邦的「事实证据」来戳穿假象呀～' },
-        { type: 'dialogue', speaker: 'nuomi', text: '提示一下哦：一边是三年前就断电停运的官方档案，另一边是今晚居然能亮灯发声的真正电源～' }
+        { type: 'dialogue', speaker: 'peachi', sfx: 'warn', text: '嘿嘿，Yoru 队长差点被那张红字纸条忽悠啦！那张纸条没署名也没实证，只能算「未核实」小传闻，咱们拿硬邦邦的「事实证据」来打脸幽灵说嘛～' },
+        { type: 'dialogue', speaker: 'nuomi', text: '糯米悄悄递个小提示：一边是三年前就断电停运的官方档案，另一边是今晚居然能亮灯发声的真正电源哦～' }
       ],
       choices: [
         { label: '🔎 重新出示：「2023年停运值班簿」＋「广播箱内的新便携锂电池」', next: 'act4_q2', echo: '「对！三年前就断电了，亮灯和广播全靠箱子里那块新锂电池！」' }
@@ -911,17 +1009,18 @@
     },
 
     act4_q2: {
+      actKey: 'act4',
       chapter: '终幕 · 最后一个谜题',
       time: '23:44',
       loc: '🚐 月桃外勤一号 · 车内推理桌',
-      sub: '屁屁与糯米意见不一，等待 Yoru 队长做出最终判断',
+      sub: '屁屁与糯米各抒己见，等待 Yoru 队长拍板',
       theme: 'vehicle',
       alert: 'safe',
       beats: [
-        { type: 'dialogue', speaker: 'peachi', sfx: 'victory', text: 'Bingo!! 100% 是近期有人亲手换的电池、设的定时！可我还是有点想不通——既然是人为的，干嘛又要贴那张吓人的红字便签，搞得像都市怪谈一样？' },
-        { type: 'dialogue', speaker: 'nuomi', text: '屁屁，我反而觉得这两件事不矛盾哦。你看那段留言机录音，还有停在 23:45 的「检修组 #04」旧怀表——如果那个人只是想安静守着站台，最怕的其实是被深夜乱闯的路人打扰或拆掉电池吧？' },
+        { type: 'dialogue', speaker: 'peachi', sfx: 'victory', text: 'Bingo!! 100% 是近期有人亲手换的电池、设的定时！可屁屁挠挠小桃头还是有点好奇——既然是活人布置的，干嘛又要贴那张吓人的红字便签，搞得像都市怪谈一样呀？' },
+        { type: 'dialogue', speaker: 'nuomi', text: '屁屁，糯米反而觉得这两件事特别配得上呢！你看那段温柔的留言机录音，还有停在 23:45 的「检修组 #04」怀表——如果那个人只是想安静替老友守着站台，最怕的肯定是被半夜乱闯的探险者拆掉电池或打扰吧？' },
         { type: 'dialogue', speaker: 'xunxun', text: '汪……（巡巡把下巴搭在车窗边，温柔地朝浓雾尽头望去，耳朵安安静静垂着，没有半点敌意。）' },
-        { type: 'clue', clue: { id: 'c_hypo', title: '「借怪谈护灯」的温情推测', type: 'hypothesis', discoverer: '糯米 & Peachi 屁屁', location: '月桃外勤一号', detail: '布置者熟悉旧检修组往事，用恐吓便签吓退外人，只为在深夜替旧友守住 23:45 的归途灯光。' } },
+        { type: 'clue', clue: { id: 'c_hypo', title: '「借怪谈护灯」的温情推测', type: 'hypothesis', discoverer: '☁️ 糯米 & 🍑 屁屁', location: '月桃外勤一号', detail: '布置者熟悉旧检修组往事，用恐吓便签吓退外人，只为在深夜替旧友守住 23:45 的归途灯光。' } },
         { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔轻轻点亮车内仪表盘，屏幕上正好跳到 23:44，温柔地等 Yoru 队长下最后的决定。）' }
       ],
       choices: [
@@ -931,6 +1030,7 @@
     },
 
     ending_truth: {
+      actKey: 'act4',
       chapter: '尾声 · 雾夜守灯人（真结局）',
       time: '23:45',
       loc: '🌙 驶离四号站台的夜路',
@@ -941,8 +1041,8 @@
       beats: [
         { type: 'narrator', text: '月桃外勤一号缓缓掉头，轻柔地滑出浓雾。车载时钟正好跳到「23:45」，站台方向传来最后一声悠长而温柔的老式发车铃。' },
         { type: 'narrator', eerie: true, sfx: 'chime', text: '就在车尾拐过弯道的一瞬，Yoru 从后视镜里似乎看见——路灯下的湿长椅旁，静静站着一道披着旧雨衣的瘦小身影，正弯腰把那只铜怀表小心收进衣袋。下一秒白雾合拢，四号站台的灯光啪地一声全灭了。' },
-        { type: 'dialogue', speaker: 'peachi', sfx: 'victory', text: '哇……后视镜里刚刚是不是真的有个人影？！虽然屁屁背上还有点凉丝丝的，但不知怎么的，心里反而暖暖的呢～' },
-        { type: 'dialogue', speaker: 'nuomi', text: '所有「事实」「证词」「推测」都整整齐齐写进卷宗啦。或许那趟 23:45 的车早就不再开来了，但有人一直记得要为它留一盏灯。' },
+        { type: 'dialogue', speaker: 'peachi', sfx: 'victory', text: '哇……后视镜里刚刚是不是真的有个人影？！虽然屁屁背上还有点凉丝丝的，但不知怎么的，小桃心里反而暖暖的呢～' },
+        { type: 'dialogue', speaker: 'nuomi', text: '糯米已经把所有「事实」「证词」「推测」都整整齐齐收进卷宗啦！或许那趟 23:45 的车早就不再开来了，但有人一直记得要为它留一盏灯。' },
         { type: 'dialogue', speaker: 'xunxun', text: '汪呜～！（巡巡开心地舔了舔 Yoru 的手背，钻回专属后舱舒服地团成一个大白球。）' },
         { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔把车厢暖气调高了一格，粉色小灯一闪一闪。发现故事，安全回家——五位队员，一个不少！）' }
       ],
@@ -950,16 +1050,17 @@
     },
 
     ending_red_retreat: {
+      actKey: 'act4',
       chapter: '尾声 · 红灯紧急撤离（平安结局）',
       time: '23:44',
       loc: '🚐 驶向灯火通明的主干道',
-      sub: '全员 5/5 安全回家 · 完美践行「红灯必撤」铁律',
+      sub: '全员 5/5 安全回家 · 完美践行「红灯必撤」',
       theme: 'vehicle',
       alert: 'safe',
       ending: { id: 'red_retreat', title: '🚨 结局 B：红灯撤离 · 平安归来', badge: '守住底线 · 全员平安' },
       beats: [
         { type: 'narrator', text: '月桃外勤一号迅速加速驶离浓雾区，把诡异的铁轨敲击声与那道模糊人影远远甩在身后。直到城市的暖黄路灯重新映进车窗，大家才同时长舒了一口气。' },
-        { type: 'dialogue', speaker: 'peachi', sfx: 'victory', text: '队训第一条就是「发现故事，安全回家」！红灯亮了绝不硬撑，Yoru 队长这波果断撤离打满分！而且无人机还抢拍到了怀表和锂电池，下次想再查随时都有底气～' },
+        { type: 'dialogue', speaker: 'peachi', sfx: 'victory', text: '队训第一条就是「发现故事，安全回家」！红灯亮了绝不硬撑，屁屁给 Yoru 队长这波果断撤离打一百分！而且糯米的无人机还抢拍到了怀表和锂电池，收获满满～' },
         { type: 'dialogue', speaker: 'xunxun', text: '汪！（巡巡骄傲地抖了抖白毛，靠在 Yoru 腿边露出傻乎乎的大笑容。）' },
         { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔亮起安心的桃色顶灯，稳稳载着全队回家！）' }
       ],
@@ -967,6 +1068,7 @@
     },
 
     ending_safe_retreat: {
+      actKey: 'act4',
       chapter: '尾声 · 克制与归途（稳健结局）',
       time: '23:45',
       loc: '🚐 驶离四号站台的夜路',
@@ -976,34 +1078,66 @@
       ending: { id: 'safe_retreat', title: '🚐 结局 C：克制与归途', badge: '严谨求证 · 全员平安' },
       beats: [
         { type: 'narrator', text: '没有贸然去惊动暗处的布置者，也没有把未经亲口证实的猜想直接写死成真相。月桃外勤一号安静地驶离四号站台，把夜雾归还给了黑夜。' },
-        { type: 'dialogue', speaker: 'nuomi', sfx: 'victory', text: '这才是真正的调查员风范呢——事实归事实，推测归推测，绝不越界打扰，也绝不拿队友冒险。' },
-        { type: 'dialogue', speaker: 'peachi', text: '嗯嗯！今晚的拍立得照片和录音记录都稳稳存进手账啦！走咯，回家喝热呼呼的苹果汁去～🍑' },
+        { type: 'dialogue', speaker: 'nuomi', sfx: 'victory', text: '糯米好佩服 Yoru 队长呢——事实归事实，推测归推测，绝不越界打扰，也绝不拿大家冒险。' },
+        { type: 'dialogue', speaker: 'peachi', text: '嗯嗯！今晚的拍立得照片和录音记录屁屁都存好啦！走咯，回家喝热呼呼的苹果汁去～🍑' },
         { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（柔软兔兔轻轻按了一声温柔的车笛，五位队员，一个不少，平安归家！）' }
+      ],
+      choices: []
+    },
+
+    ending_tutu_home: {
+      actKey: 'act4',
+      chapter: '尾声 · 柔软兔兔一键护送回家',
+      time: '23:38',
+      loc: '🐰 月桃外勤一号 · 温暖归途',
+      sub: '全员 5/5 安全回家 · 随时撤退也是超棒的结局！',
+      theme: 'vehicle',
+      alert: 'safe',
+      ending: { id: 'tutu_home', title: '🐰 结局 D：兔兔护送 · 立刻回家', badge: '随时可撤 · 全员平安' },
+      beats: [
+        { type: 'dialogue', speaker: 'tutu', sfx: 'tutu', text: '嘀嘟～🎵（收到 Yoru 队长的召唤，柔软兔兔立刻亮起最温柔的粉色接应灯，把所有队员软乎乎护进车厢，一脚油门载着大家离开浓雾！）' },
+        { type: 'dialogue', speaker: 'peachi', text: '嘻嘻，有柔软兔兔随时待命接应就是安心！不想硬撑的时候立刻回家喝苹果汁，才是最聪明的冒险小队嘛～🍑' },
+        { type: 'dialogue', speaker: 'nuomi', text: '糯米把刚才已经查到的线索都好好保存下来啦！如果 Yoru 队长一会儿改变主意，随时可以点下面「↩️ 返回上一选项」继续探险哦～' },
+        { type: 'dialogue', speaker: 'xunxun', text: '汪汪！（巡巡开心地摇着大尾巴，全员五个，一个不少！）' }
       ],
       choices: []
     }
   };
 
   /* ==================== 状态管理与本地存档 ==================== */
-  const STORAGE_KEY = 'moonpeach_squad_save_v02';
+  const STORAGE_KEY = 'moonpeach_squad_save_v03';
 
   function createFreshState() {
     return {
-      schemaVersion: '0.2.0',
-      campaignId: 'demo_fog_station_v02',
+      schemaVersion: '0.3.0',
+      campaignId: 'demo_fog_station_v03',
       saveSlotId: 'slot_1',
       view: 'home', // home | story
       nodeId: 'act1_start',
-      beatIndex: 0, // 当前已展开到该节点的第几段（0-based）
-      history: [], // 已经读完并渲染过的剧情条目
+      beatIndex: 0,
+      history: [],
       clues: [],
       decisions: [],
       ending: null,
-      notebookTab: 'clues' // clues | team | save
+      choiceSnapshots: [], // 支持途中＆结局随时「返回上一选项」
+      skillUsed: {},       // 记录每幕已触发的小队互动，避免刷屏重复
+      notebookTab: 'clues'
     };
   }
 
   let state = createFreshState();
+
+  function cloneForSnapshot() {
+    return JSON.parse(JSON.stringify({
+      nodeId: state.nodeId,
+      beatIndex: state.beatIndex,
+      history: state.history,
+      clues: state.clues,
+      decisions: state.decisions,
+      ending: state.ending,
+      skillUsed: state.skillUsed
+    }));
+  }
 
   function saveLocal(silent = true) {
     try {
@@ -1021,7 +1155,11 @@
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       const p = JSON.parse(raw);
-      if (p && p.schemaVersion && p.nodeId && STORY_NODES[p.nodeId]) return p;
+      if (p && p.schemaVersion && p.nodeId && STORY_NODES[p.nodeId]) {
+        if (!Array.isArray(p.choiceSnapshots)) p.choiceSnapshots = [];
+        if (!p.skillUsed) p.skillUsed = {};
+        return p;
+      }
     } catch (e) {
       return null;
     }
@@ -1034,7 +1172,7 @@
     el.textContent = msg;
     el.classList.remove('hidden');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
   }
 
   function copyText(text) {
@@ -1055,7 +1193,7 @@
     document.body.removeChild(ta);
   }
 
-  /* ==================== 剧情推进引擎（零重复，逐段沉浸） ==================== */
+  /* ==================== 剧情推进＆回溯引擎 ==================== */
   function startNewStory() {
     state = createFreshState();
     state.view = 'story';
@@ -1104,6 +1242,11 @@
   function chooseBranch(choiceIdx) {
     const node = STORY_NODES[state.nodeId];
     if (!node || !node.choices[choiceIdx]) return;
+
+    // 保存当前选项前快照，方便随时（含结局时）返回上一选项！
+    state.choiceSnapshots.push(cloneForSnapshot());
+    if (state.choiceSnapshots.length > 20) state.choiceSnapshots.shift();
+
     const ch = node.choices[choiceIdx];
     Sound.tap();
     state.decisions.push(ch.label);
@@ -1116,6 +1259,128 @@
     saveLocal(true);
     render();
     scrollToBottom();
+  }
+
+  function rewindLastChoice() {
+    if (!state.choiceSnapshots || state.choiceSnapshots.length === 0) {
+      showToast('目前还没有上一个选项可以返回哦～');
+      return;
+    }
+    Sound.tap();
+    const snap = state.choiceSnapshots.pop();
+    state.nodeId = snap.nodeId;
+    state.beatIndex = snap.beatIndex;
+    state.history = snap.history;
+    state.clues = snap.clues;
+    state.decisions = snap.decisions;
+    state.ending = snap.ending;
+    state.skillUsed = snap.skillUsed || {};
+    saveLocal(true);
+    render();
+    scrollToBottom();
+    showToast('↩️ 已回到上一个选项，可以重新选择啦！');
+  }
+
+  /* ==================== 四位队员快捷互动技能 ==================== */
+  function useSquadSkill(memberId) {
+    const node = STORY_NODES[state.nodeId];
+    if (!node) return;
+    const actKey = node.actKey || 'act1';
+    const data = ACT_INTERACTIONS[actKey];
+
+    if (memberId === 'peachi') {
+      const k = `${actKey}_peachi`;
+      Sound.sip();
+      if (state.skillUsed[k]) {
+        showToast('🍑 屁屁这一幕已经喝过苹果汁给过提示啦，往下看故事吧～');
+        return;
+      }
+      state.skillUsed[k] = true;
+      state.history.push({ type: 'hint', emoji: '🍑', name: '屁屁 · 苹果汁小提示 🧃', text: data.peachi });
+      saveLocal(true);
+      render();
+      scrollToBottom();
+      return;
+    }
+
+    if (memberId === 'nuomi') {
+      const k = `${actKey}_nuomi`;
+      Sound.sip();
+      if (state.skillUsed[k]) {
+        showToast('☁️ 糯米这一幕已经喝过抹茶牛奶查过资料啦～');
+        return;
+      }
+      state.skillUsed[k] = true;
+      state.history.push({ type: 'hint', emoji: '☁️', name: '糯米 · 抹茶牛奶小提示 🍵', text: data.nuomi });
+      saveLocal(true);
+      render();
+      scrollToBottom();
+      return;
+    }
+
+    if (memberId === 'xunxun') {
+      const k = `${actKey}_xunxun`;
+      if (state.skillUsed[k]) {
+        Sound.tap();
+        showToast('🐶 巡巡这一幕已经嗅完隐藏线索啦，正摇尾巴求摸摸～');
+        return;
+      }
+      state.skillUsed[k] = true;
+      const clue = data.xunxunClue;
+      if (!state.clues.some(c => c.id === clue.id)) {
+        state.clues.push({ ...clue, discoveredAt: node.time });
+      }
+      Sound.clue();
+      state.history.push({
+        type: 'hint',
+        emoji: '🐶',
+        name: '巡巡 · 隐藏嗅探发现！',
+        text: `汪呜！（巡巡贴着地面认真嗅了一圈，帮 Yoru 找到新细节）—— ${clue.detail}`
+      });
+      state.history.push({ type: 'clue', title: clue.title, clueType: clue.type });
+      showToast(`🐶 巡巡嗅到隐藏线索：${clue.title}`);
+      saveLocal(true);
+      render();
+      scrollToBottom();
+      return;
+    }
+
+    if (memberId === 'tutu') {
+      Sound.tutu();
+      if (state.ending) {
+        showToast('🐰 柔软兔兔已经把大家稳稳送回家啦～');
+        return;
+      }
+      openModal(`
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar-badge tutu">🐰</div>
+          <div>
+            <div style="font-size:15px;font-weight:800;color:var(--tutu);">柔软兔兔 · 嘀嘟～🎵</div>
+            <div style="font-size:12px;color:var(--text-muted);">随时护送全队立刻回月桃外勤一号回家！</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#dbe4f7;margin:0;">
+          Yoru 队长如果觉得有点冷、有点吓人，或者想直接见好就收，点一下兔兔就能立刻安全回家（之后也可以点「返回上一选项」继续刚才的探险哦）！
+        </p>
+        <div class="row-2">
+          <button id="confirmTutuHome" class="btn btn-primary">🚐 嘀嘟！立刻回家</button>
+          <button id="cancelTutuHome" class="btn btn-ghost">再继续看看</button>
+        </div>
+      `);
+      document.getElementById('cancelTutuHome').addEventListener('click', closeModal);
+      document.getElementById('confirmTutuHome').addEventListener('click', () => {
+        closeModal();
+        state.choiceSnapshots.push(cloneForSnapshot());
+        state.decisions.push('点柔软兔兔：立刻护送全队回家');
+        state.history.push({ type: 'choice_echo', text: '「柔软兔兔，咱们现在就回家吧！」' });
+        state.nodeId = 'ending_tutu_home';
+        state.beatIndex = 0;
+        pushCurrentBeat(false);
+        saveLocal(true);
+        render();
+        scrollToBottom();
+      });
+    }
   }
 
   function scrollToBottom() {
@@ -1165,7 +1430,7 @@
 
   function renderNotebookClues() {
     if (state.clues.length === 0) {
-      return `<div class="card" style="text-align:center;color:var(--text-muted);font-size:13px;">故事刚刚开始，还没有收集到线索哦～继续阅读剧情会自动记录在这里！</div>`;
+      return `<div class="card" style="text-align:center;color:var(--text-muted);font-size:13px;">故事刚刚开始，还没有线索哦～点底部的「🐶 巡巡」也能嗅出隐藏线索！</div>`;
     }
     return state.clues.map(c => {
       const m = CLUE_META[c.type] || CLUE_META.unverified;
@@ -1209,7 +1474,7 @@
         <button id="nbRestart" class="btn btn-danger btn-sm" style="width:100%;">🔄 从头重玩本案</button>
       </div>
       <div style="font-size:11.5px;color:var(--text-muted);background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;">
-        <strong>v0.2 变更日志：</strong>全面改为「文字剧情驱动」微恐 AVG，零复读台词；去掉冗余精力数值条；巡巡标志更新为 🐶；五位队员全员上场；推理融进终幕对话。本案仍为「新提案／待 Yoru 确认」。
+        <strong>v0.3 变更日志：</strong>整体抬高底部操作区适配 iPhone 拇指区；直接称呼「屁屁」且屁屁自称屁屁、糯米自称糯米；新增「↩️ 返回上一选项」（途中与终局均可回溯）；新增四位队员互动栏（屁屁喝苹果汁提示、糯米喝抹茶牛奶提示、巡巡嗅探隐藏线索、柔软兔兔一键回家）。
       </div>
     `;
   }
@@ -1226,6 +1491,8 @@
           return;
         }
         state = p;
+        if (!Array.isArray(state.choiceSnapshots)) state.choiceSnapshots = [];
+        if (!state.skillUsed) state.skillUsed = {};
         state.view = 'story';
         saveLocal(true);
         closeModal();
@@ -1248,7 +1515,7 @@
       openModal(`
         <div class="hero-tag">🌂 存档 A · 旧案保护锁定中</div>
         <h3 style="margin:0;font-size:16px;">《黑市里消失的桃子》</h3>
-        <p style="font-size:12px;color:var(--warn);margin:0;">尚未破案，绝不擅自补写真相或凶手，待核对完整原稿后再开放正式章节。</p>
+        <p style="font-size:12px;color:var(--warn);margin:0;">尚未破案，待核对完整原稿后再开放正式章节。</p>
         <div class="card" style="background:var(--bg-deep);font-size:12px;color:var(--text-muted);gap:6px;">
           <div><strong style="color:#fff;">记录日期：</strong>2026-11-18（已知推进至 21:36，后续至 22:27 待核对原稿）</div>
           <div><strong style="color:#fff;">黑市开放：</strong>23:00 — 03:00</div>
@@ -1260,9 +1527,9 @@
       openModal(`
         <div class="hero-tag">🏮 存档 B · 独立支线悬念锁定</div>
         <h3 style="margin:0;font-size:16px;">《灯守村惊悚秘境》</h3>
-        <p style="font-size:12px;color:var(--warn);margin:0;">2026-08 早期独立惊悚支线，保留全部悬念，绝不把「至少一条为假」偷换为「只有一条为假」。</p>
+        <p style="font-size:12px;color:var(--warn);margin:0;">2026-08 早期独立惊悚支线，保留全部悬念（四条规则中至少一条为假）。</p>
         <div class="card" style="background:var(--bg-deep);font-size:12px;color:var(--text-muted);gap:6px;">
-          <div><strong style="color:#fff;">既有开场：</strong>00:17 抵达灯守村；入口四条夜间规则（至少一条为假），第五条留有被移除的钉子痕迹；亮灯旧屋窗后有人影，屋内呼唤「Yoru……你终于回来了。」</div>
+          <div><strong style="color:#fff;">既有开场：</strong>00:17 抵达灯守村；入口规则牌有四条夜间规则（至少一条为假），第五条留有被移除的钉子痕迹；亮灯旧屋窗后有人影，屋内呼唤「Yoru……你终于回来了。」</div>
         </div>
         <button id="closeArcBtn" class="btn btn-primary">明白，绝不提前剧透</button>
       `);
@@ -1277,7 +1544,7 @@
     const home = document.getElementById('homeView');
     home.innerHTML = `
       <section class="hero-banner">
-        <div class="hero-tag">🍑 方案A · 剧情沉浸版 v0.2（纯离线）</div>
+        <div class="hero-tag">🍑 方案A · 剧情互动版 v0.3（纯离线）</div>
         <h1 class="hero-title">月桃冒险小队</h1>
         <p class="hero-motto">队训：「发现故事，安全回家。」一起出发，一起回来，一个不少。</p>
         <div class="squad-strip">
@@ -1289,16 +1556,16 @@
 
       <div class="section-label">
         <span>📖 故事卷宗</span>
-        <span style="font-weight:500;color:var(--text-dim);">文字剧情向 · 悬疑微恐</span>
+        <span style="font-weight:500;color:var(--text-dim);">文字剧情向 · 小队互动</span>
       </div>
 
       <article class="card featured">
         <div class="card-top">
           <div class="card-title">🌫️ 雾夜四号站台：第零班末车</div>
-          <span class="tag tag-new">新提案 · 剧情版</span>
+          <span class="tag tag-new">v0.3 · 可互动试玩</span>
         </div>
         <p class="card-desc">
-          停运三年的旧电车站台在 23:10 突然亮起暖灯，电子屏闪烁「23:45 末班车进站」。五位队员全员上场，一句一句推进剧情，体验真实抉择、巡巡红灯警报与三重结局！
+          停运三年的旧电车站台在 23:10 突然亮灯！随时点底部小队图标——屁屁喝苹果汁给提示、糯米喝抹茶牛奶翻资料、巡巡嗅隐藏线索、柔软兔兔一键回家，还能随时返回上一选项！
         </p>
         <div class="row-2" style="margin-top:4px;">
           <button id="btnStartNew" class="btn btn-primary">${hasSave ? '🆕 重新开始' : '🚐 开始故事'}</button>
@@ -1346,15 +1613,15 @@
       rulesBtn.addEventListener('click', () => {
         Sound.tap();
         openModal(`
-          <div class="hero-tag">📜 月桃冒险小队 · 安全底线</div>
-          <h3 style="margin:0;font-size:16px;">队训：「发现故事，安全回家。」</h3>
+          <div class="hero-tag">📜 月桃冒险小队 · 队训</div>
+          <h3 style="margin:0;font-size:16px;">「发现故事，安全回家。」</h3>
           <ol style="font-size:12.5px;color:var(--text-muted);padding-left:18px;margin:4px 0;">
-            <li>陌生区域优先派无人机探路。</li>
-            <li>遇见异常先核对情报来源，不怀疑队友。</li>
-            <li>任一成员累或害怕，随时可暂停回车里。</li>
-            <li>不随便吃陌生食物、朗读可疑文字、带走不明物件。</li>
-            <li>🐶 巡巡发出红灯警报，全队立刻撤离。</li>
-            <li>不得擅自离队；严格区分事实/证词/推测/未知。</li>
+            <li>一起出发，一起回来，一个不少。</li>
+            <li>陌生区域优先派无人机探路或请巡巡嗅探。</li>
+            <li>遇见异常先核对情报，绝不怀疑自己队友。</li>
+            <li>不随便吃陌生食物、朗读怪字或带走不明物件。</li>
+            <li>🐶 巡巡发出红灯警报时全队立刻撤离。</li>
+            <li>任何时候点底部 🐰 柔软兔兔，都能立刻平安回家！</li>
           </ol>
           <button id="closeRBtn" class="btn btn-primary">记牢啦！</button>
         `);
@@ -1417,6 +1684,17 @@
           </div>
         `;
       }
+      if (item.type === 'hint') {
+        return `
+          <div class="beat-hint">
+            <span style="font-size:18px;line-height:1.2;">${item.emoji}</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:800;color:var(--peachi);margin-bottom:2px;">${item.name}</div>
+              <div>${item.text}</div>
+            </div>
+          </div>
+        `;
+      }
       if (item.type === 'choice_echo') {
         return `<div class="beat-choice-echo">🌙 ${item.text}</div>`;
       }
@@ -1446,19 +1724,55 @@
       return '';
     }).join('');
 
-    // 底部操作区
+    // 底部操作区（小队互动栏 + 抬高后的继续/选项 + 返回上一选项）
     const dock = document.getElementById('bottomDock');
     const hasMoreBeats = state.beatIndex + 1 < node.beats.length;
+    const canRewind = state.choiceSnapshots && state.choiceSnapshots.length > 0;
+
+    const squadBarHtml = !state.ending ? `
+      <div class="squad-action-bar">
+        <button class="squad-btn peachi" data-skill="peachi">
+          <span class="sb-ico">🍑</span>
+          <span class="sb-name">屁屁</span>
+          <span class="sb-sub">苹果汁提示</span>
+        </button>
+        <button class="squad-btn nuomi" data-skill="nuomi">
+          <span class="sb-ico">☁️</span>
+          <span class="sb-name">糯米</span>
+          <span class="sb-sub">抹茶提示</span>
+        </button>
+        <button class="squad-btn xunxun" data-skill="xunxun">
+          <span class="sb-ico">🐶</span>
+          <span class="sb-name">巡巡</span>
+          <span class="sb-sub">嗅出线索</span>
+        </button>
+        <button class="squad-btn tutu" data-skill="tutu">
+          <span class="sb-ico">🐰</span>
+          <span class="sb-name">兔兔</span>
+          <span class="sb-sub">立刻回家</span>
+        </button>
+      </div>
+    ` : '';
 
     if (hasMoreBeats) {
-      dock.innerHTML = `<button id="btnNextBeat" class="btn btn-primary">继续阅读 ▾</button>`;
+      dock.innerHTML = `
+        ${squadBarHtml}
+        <div class="dock-main-row">
+          ${canRewind ? `<button id="btnRewind" class="btn btn-rewind">↩️ 上一选项</button>` : ''}
+          <button id="btnNextBeat" class="btn btn-primary">继续阅读 ▾</button>
+        </div>
+      `;
       document.getElementById('btnNextBeat').addEventListener('click', advanceBeat);
     } else if (node.choices && node.choices.length > 0) {
-      dock.innerHTML = node.choices.map((ch, idx) => `
-        <button class="btn ${ch.danger ? 'btn-danger' : 'btn-choice'}" data-choice="${idx}">
-          ${ch.label}
-        </button>
-      `).join('');
+      dock.innerHTML = `
+        ${squadBarHtml}
+        ${node.choices.map((ch, idx) => `
+          <button class="btn ${ch.danger ? 'btn-danger' : 'btn-choice'}" data-choice="${idx}">
+            ${ch.label}
+          </button>
+        `).join('')}
+        ${canRewind ? `<button id="btnRewind" class="btn btn-ghost btn-sm" style="width:100%;">↩️ 返回上一个选项</button>` : ''}
+      `;
       dock.querySelectorAll('[data-choice]').forEach(btn => {
         btn.addEventListener('click', () => chooseBranch(Number(btn.dataset.choice)));
       });
@@ -1472,18 +1786,24 @@
           <div style="font-size:11.5px;color:var(--text-muted);">全员 5/5 安全回家 ✓ · 已收集线索 ${state.clues.length} 条</div>
         </div>
         <div class="row-2">
-          <button id="btnEndReplay" class="btn btn-primary">🔄 换个分支重玩</button>
+          ${canRewind
+            ? `<button id="btnRewind" class="btn btn-primary">↩️ 返回上一选项</button>`
+            : `<button id="btnEndReplay" class="btn btn-primary">🔄 重新体验</button>`}
           <button id="btnEndSave" class="btn btn-safe">📋 复制结案存档</button>
         </div>
+        ${canRewind ? `<button id="btnEndReplay" class="btn btn-ghost btn-sm" style="width:100%;">🔄 从头重玩整篇故事</button>` : ''}
       `;
-      document.getElementById('btnEndReplay').addEventListener('click', () => {
-        Sound.tutu();
-        startNewStory();
-      });
-      document.getElementById('btnEndSave').addEventListener('click', () => {
-        copyText(JSON.stringify(state, null, 2));
-      });
+      const repBtn = document.getElementById('btnEndReplay');
+      if (repBtn) repBtn.addEventListener('click', () => { Sound.tutu(); startNewStory(); });
+      document.getElementById('btnEndSave').addEventListener('click', () => copyText(JSON.stringify(state, null, 2)));
     }
+
+    const rewBtn = document.getElementById('btnRewind');
+    if (rewBtn) rewBtn.addEventListener('click', rewindLastChoice);
+
+    dock.querySelectorAll('[data-skill]').forEach(btn => {
+      btn.addEventListener('click', () => useSquadSkill(btn.dataset.skill));
+    });
   }
 
   function render() {
